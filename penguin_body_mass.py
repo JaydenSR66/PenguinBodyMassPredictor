@@ -1,16 +1,17 @@
-# This is a sample Python script.
+# CMP310 Fundamentals Of Machine learning
+# Jayden Robertson 2407659
+import pandas as pd
 
-# Press Shift+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
+print("CMP310 - Penguin Body Mass Predictor (Regression)")
+
+# -- Load the data from the CSV --
+try:
+    data = pd.read_csv("modified_penguins.csv")
+    print("Dataset loaded") # If dataset successfully loads display success message.
+
+except Exception as e:
+    print("Dataset failed to load", e) # If dataset fails to load, handle errors and display failure message.
+    exit()
 
 
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
 
-
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
-
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
