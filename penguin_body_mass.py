@@ -45,4 +45,11 @@ print(data['Clutch Completion'].value_counts(dropna=False))
 print("\nUnique values per column:")
 print(data.nunique())
 
+# -- Data Cleaning --
+# Drop columns with only one unique value, provides no data.
+cleaned_data = data.drop(columns=['Region', 'Stage']) # Region is always "Anvers" and stage is always "Adult, 1 Egg Stage"
+cleaned_data = cleaned_data.drop(columns=['studyName', 'Individual ID', 'Date Egg', 'Comments']) # ID and date columns are not useful for prediction
+
+print("Columns after cleaning:", cleaned_data.columns, "\n",cleaned_data.shape)
+
 
