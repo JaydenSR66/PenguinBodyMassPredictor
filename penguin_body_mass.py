@@ -11,7 +11,6 @@ print("CMP310 - Penguin Body Mass Predictor (Regression)")
 try:
     data = pd.read_csv("modified_penguins.csv")
     print("Dataset loaded") # If dataset successfully loads display success message.
-
 except Exception as e:
     print("Dataset failed to load", e) # If dataset fails to load, handle errors and display failure message.
     exit()
@@ -30,6 +29,21 @@ print(data.dtypes)
 # Display any missing values per column - Helps identify what data needs cleaning
 print("\nMissing values per column:")
 print(data.isnull().sum())
+
+# Missing values bar chart
+try:
+    missing_before = data.isnull().sum() # Calculates the number of missing values per column in the dataset
+    missing_before = missing_before[missing_before > 0] # Before adding this line of code I was getting irrelevant information from rows that did not contain any missing data this now filters to only columns that have missing values
+    missing_before.plot(kind='bar', color='green', edgecolor='white')
+    plt.title("Missing Values Before Cleaning")
+    plt.ylabel("Count")
+    plt.xticks(rotation=30, ha='right') # Added styling as text was being cut off in the diagram
+    plt.tight_layout()
+    plt.savefig("diagrams/eda_missing_values_before.png", dpi=150)
+    plt.show() # Displays the chart
+    print("\nSuccessfully generated missing values after cleaning chart")
+except Exception as e:
+    print("Failed to generate missing values after cleaning chart", e)
 
 # Check island distributions - finding out how many distinct values are in each column of the dataset.
 print("\nIsland distribution:")
@@ -56,5 +70,22 @@ print("Columns after cleaning:\n", cleaned_data.columns, "\n",cleaned_data.shape
 
 # -- EDA, Finding patterns --
 
-sns.pairplot(cleaned_data) # Creating a PairPlot to visualise every feature against all other features to identify relationships.
-plt.show()
+# Tried using PairPlot first but was extremely messy to read with this many columns
+# sns.pairplot(cleaned_data) # Creating a PairPlot to visualise every feature against all other features to identify relationships.
+# plt.show()
+
+# Missing values bar chart
+try:
+    missing_after = cleaned_data.isnull().sum() # Calculates the number of missing values per column in the dataset
+    missing_after = missing_after[missing_after > 0] # Filters to only columns that have missing values
+    missing_after.plot(kind='bar', color='green', edgecolor='white')
+    plt.title("Missing Values After Cleaning")
+    plt.ylabel("Count")
+    plt.xticks(rotation=30, ha='right') # Added styling as text was being cut off in the diagram
+    plt.tight_layout()
+    plt.savefig("diagrams/eda_missing_values_after.png", dpi=150)
+    plt.show() # Displays the chart
+    print("\nSuccessfully generated missing values after cleaning chart")
+except Exception as e:
+    print("Failed to generate missing values after cleaning chart", e)
+
