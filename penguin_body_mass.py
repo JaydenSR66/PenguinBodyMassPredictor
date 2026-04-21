@@ -2,6 +2,8 @@
 # Jayden Robertson 2407659
 # Marker Note: Comments throughout the code highlight key talking points for the in person demo.
 import pandas as pd
+import seaborn as sns
+from matplotlib import pyplot as plt
 
 print("CMP310 - Penguin Body Mass Predictor (Regression)")
 
@@ -50,6 +52,9 @@ print(data.nunique())
 cleaned_data = data.drop(columns=['Region', 'Stage']) # Region is always "Anvers" and stage is always "Adult, 1 Egg Stage"
 cleaned_data = cleaned_data.drop(columns=['studyName', 'Individual ID', 'Date Egg', 'Comments']) # ID and date columns are not useful for prediction
 
-print("Columns after cleaning:", cleaned_data.columns, "\n",cleaned_data.shape)
+print("Columns after cleaning:\n", cleaned_data.columns, "\n",cleaned_data.shape)
 
+# -- EDA, Finding patterns --
 
+sns.pairplot(cleaned_data) # Creating a PairPlot to visualise every feature against all other features to identify relationships.
+plt.show()
