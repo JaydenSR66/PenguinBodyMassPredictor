@@ -74,7 +74,7 @@ print("Columns after cleaning:\n", cleaned_data.columns, "\n",cleaned_data.shape
 # sns.pairplot(cleaned_data) # Creating a PairPlot to visualise every feature against all other features to identify relationships.
 # plt.show()
 
-# Missing values bar chart
+# Missing values bar chart after cleaning data
 try:
     missing_after = cleaned_data.isnull().sum() # Calculates the number of missing values per column in the dataset
     missing_after = missing_after[missing_after > 0] # Filters to only columns that have missing values
@@ -89,3 +89,13 @@ try:
 except Exception as e:
     print("Failed to generate missing values after cleaning chart", e)
 
+# Correlation heatmap, helps identify numerical features relationships
+try:
+    sns.heatmap(cleaned_data.corr(numeric_only=True), annot=True, fmt='.2f', cmap='coolwarm', square=True)
+    plt.title("Correlation Heatmap")
+    plt.tight_layout()
+    plt.savefig("diagrams/eda_corr_heatmap.png", dpi=150)
+    plt.show() # Display the heatmap
+    print("\nSuccessfully generated missing values after cleaning chart")
+except Exception as e:
+    print("Failed to generate missing values after cleaning chart", e)
