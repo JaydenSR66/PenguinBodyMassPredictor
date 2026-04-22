@@ -39,7 +39,7 @@ try:
     plt.ylabel("Count")
     plt.xticks(rotation=30, ha='right') # Added styling as text was being cut off in the diagram
     plt.tight_layout()
-    plt.savefig("diagrams/eda_missing_values_before.png", dpi=150)
+    plt.savefig("diagrams/missing_values_before.png", dpi=150)
     plt.show() # Displays the chart
     print("\nSuccessfully generated missing values after cleaning chart")
 except Exception as e:
@@ -83,7 +83,7 @@ try:
     plt.ylabel("Count")
     plt.xticks(rotation=30, ha='right') # Added styling as text was being cut off in the diagram
     plt.tight_layout()
-    plt.savefig("diagrams/eda_missing_values_after.png", dpi=150)
+    plt.savefig("diagrams/missing_values_after.png", dpi=150)
     plt.show() # Displays the chart
     print("\nSuccessfully generated missing values after cleaning chart")
 except Exception as e:
@@ -94,7 +94,7 @@ try:
     sns.heatmap(cleaned_data.corr(numeric_only=True), annot=True, fmt='.2f', cmap='coolwarm', square=True)
     plt.title("Correlation Heatmap")
     plt.tight_layout()
-    plt.savefig("diagrams/eda_corr_heatmap.png", dpi=150)
+    plt.savefig("diagrams/corr_heatmap.png", dpi=150)
     plt.show() # Display the heatmap
     print("\nSuccessfully generated correlation heatmap")
 except Exception as e:
