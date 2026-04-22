@@ -96,6 +96,17 @@ try:
     plt.tight_layout()
     plt.savefig("diagrams/eda_corr_heatmap.png", dpi=150)
     plt.show() # Display the heatmap
-    print("\nSuccessfully generated missing values after cleaning chart")
+    print("\nSuccessfully generated correlation heatmap")
 except Exception as e:
-    print("Failed to generate missing values after cleaning chart", e)
+    print("Failed to generate correlation heatmap", e)
+
+# Scatter Plot, After identifying that culmen length has the strongest relationship with body pass
+try:
+    plt.scatter(cleaned_data['Culmen Length (mm)'], cleaned_data['Body Mass (g)'])
+    plt.title("Scatter Plot Culmen Length vs Body Mass")
+    plt.xlabel("Culmen Length (mm)")
+    plt.ylabel("Body Mass (g)")
+    plt.savefig("diagrams/scatter_plot.png", dpi=150)
+    plt.show() # Display the scatter plot
+except Exception as e:
+    print("Failed to generate scatter plot", e)
