@@ -91,7 +91,12 @@ except Exception as e:
 
 # Correlation heatmap, helps identify numerical features relationships
 try:
-    sns.heatmap(cleaned_data.corr(numeric_only=True), annot=True, fmt='.2f', cmap='coolwarm', square=True)
+    sns.heatmap(cleaned_data.corr(numeric_only=True),
+                annot=True, # Display correlation values in each square
+                fmt='.2f', # Values to two decimal places
+                cmap='coolwarm',
+                square=True
+                )
     plt.title("Correlation Heatmap")
     plt.tight_layout()
     plt.savefig("diagrams/corr_heatmap.png", dpi=150)
