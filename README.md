@@ -28,10 +28,10 @@ EDA was performed to understand the dataset and identify patterns:
 - Identified relationships between features
 
 ### Correlation Heatmap
-![Correlation Heatmap](diagrams/corr_heatmap.png)
+![Correlation Heatmap](Diagrams/corr_heatmap.png)
 
 ### Culmen Length vs Body Mass
-![Scatter Plot](diagrams/scatter_plot.png)
+![Scatter Plot](Diagrams/scatter_plot.png)
 
 ---
 
@@ -77,10 +77,10 @@ Model performance was evaluated using:
 ## 📉 Results
 
 ### Actual vs Predicted
-![Predicted vs Actual](diagrams/predicted_vs_actual.png)
+![Predicted vs Actual](Diagrams/predicted_vs_actual.png)
 
 ### Residual Plot
-![Residual Plot](diagrams/residuals.png)
+![Residual Plot](Diagrams/residuals.png)
 
 ---
 
@@ -112,7 +112,7 @@ Model performance was evaluated using:
 
 ```bash
 pip install -r requirements.txt
-python main.py
+python penguin_body_mass.py
 ```
 ---
 ## 👤 Author
