@@ -149,3 +149,19 @@ try:
     print("\n Pre-processing complete")
 except Exception as e:
     print("Failed to preprocess data", e)
+
+# -- Holdout Samples --
+try:
+    np.random.seed(42) # Set seed
+    holdout_idx = np.random.choice(X_scaled.index, size=3, replace=False) # Randomly select 3 unique samples from the dataset
+
+    x_holdout = X_scaled.loc[holdout_idx] # The 3 sample inputs
+    y_holdout = Y.loc[holdout_idx] # The 3 actual body mass values
+
+    # Remove the holdout samples from the main dataset
+    X_main = X_scaled.drop(index=holdout_idx)
+    y_main = Y.drop(holdout_idx)
+
+    print("\n Holdout samples: ", len(holdout_idx))
+except Exception as e:
+    print("Failed create holdout samples", e)
