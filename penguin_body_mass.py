@@ -286,3 +286,7 @@ for i in range(len(y_holdout)):
     predicted = y_holdout_pred[i]
     error = abs(actual - predicted) / actual * 100
     print(f"Actual: {actual}, Predicted: {predicted}, Error: {error}%") # Print the actual results with the predicated and error percentage
+
+# Actual: 4493, Predicted: 4465, Error: 0.6%
+# Actual: 4508, Predicted: 4411, Error: 2.1%
+# Actual: 5587, Predicted: 5663, Error: 1.3%
