@@ -206,3 +206,37 @@ r2_rf = r2_score(y_test, y_pred_rf) # How much variance the model explains
 
 # Display the evaluation results.
 print(f"Random Forest - RMSE: {rsme_rf}, MAE: {mae_rf}, R2: {r2_rf}")
+
+# -- Result Plots --
+
+# Actual Vs Predicated Scatter Plot
+try:
+    plt.scatter(y_test, y_pred_rf)
+    plt.plot([y_test.min(), y_test.max()], [y_test.min(), y_test.max()], 'r', label='Perfect Prediction')
+    plt.title("Actual Vs Predicated Body Mass")
+    plt.xlabel("Actual Body Mass (g)")
+    plt.ylabel("Predicted Body Mass (g)")
+    plt.legend()
+    plt.tight_layout()
+    plt.savefig("diagrams/predicted_vs_actual.png", dpi=150)
+    plt.show() # Display the scatter plot
+
+    print("Successfully generated scatter plot")
+except Exception as e:
+    print("Failed to plot predicted vs actual", e)
+
+# Residual Plot
+try:
+    residuals = y_test - y_pred_rf # Calculate the residuals
+    plt.scatter(y_pred_rf, residuals)
+    plt.axhline(0, color='r')
+    plt.title("Residual Plot")
+    plt.xlabel("Predicted Body Mass (g)")
+    plt.ylabel("Residuals (g)")
+    plt.tight_layout()
+    plt.savefig("diagrams/residuals.png", dpi=150)
+    plt.show() # Display the residual plot
+
+    print("Successfully generated residuals plot")
+except Exception as e:
+    print("Failed to plot residuals", e)
