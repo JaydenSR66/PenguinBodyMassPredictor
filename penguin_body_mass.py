@@ -1,9 +1,13 @@
 # CMP310 Fundamentals Of Machine learning
 # Jayden Robertson 2407659
 # Marker Note: Comments throughout the code highlight key talking points for the in person demo.
+from audioop import minmax
+
+import numpy as np
 import pandas as pd
 import seaborn as sns
 from matplotlib import pyplot as plt
+from sklearn.preprocessing import LabelEncoder, MinMaxScaler
 
 print("CMP310 - Penguin Body Mass Predictor (Regression)")
 
@@ -115,3 +119,33 @@ try:
     plt.show() # Display the scatter plot
 except Exception as e:
     print("Failed to generate scatter plot", e)
+
+# -- Pre Processing --
+try:
+    Target = "Body Mass (g)" # Target column to predict
+    X = cleaned_data.drop(columns=[Target]) # All the columns except body mass
+    Y = cleaned_data[Target] # Body mass
+
+    # Missing cells for number columns are filled in with the average
+    num_cols = X.select_dtypes(include='number').columns
+    X[num_cols] = X[num_cols].fillna(X[num_cols].mean())
+
+    # Missing cells for word columns are filled in with the most common average
+    for col in ['Island', 'Clutch Completion', 'Sex']:
+        X[col] = X[col].fillna(X[col].mode()[0])
+
+    # . appears as a value in the sex column, replace it wath the most common value
+    X['Sex'] = X['Sex'].replace('.', X['Sex'].mode()[0])
+
+    # Converting words to a number
+    le = LabelEncoder()
+    for col in ['Island', 'Clutch Completion', 'Sex']:
+        X[col] = le.fit_transform(X[col])
+
+    # Scaling all features to 0 - 1 range using Mix-Max scaling
+    scaler = MinMaxScaler()
+    X_scaled = pd.DataFrame(scaler.fit_transform(X), columns=X.columns)
+
+    print("\n Pre-processing complete")
+except Exception as e:
+    print("Failed to preprocess data", e)
