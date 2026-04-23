@@ -1,6 +1,7 @@
 # CMP310 Fundamentals Of Machine learning
 # Jayden Robertson 2407659
 # Marker Note: Comments throughout the code highlight key talking points for the in person demo.
+import numpy as np
 import pandas as pd
 import seaborn as sns
 from matplotlib import pyplot as plt
@@ -115,3 +116,19 @@ try:
     plt.show() # Display the scatter plot
 except Exception as e:
     print("Failed to generate scatter plot", e)
+
+# -- Pre Processing --
+Target = "Body Mass (g)" # Target column to predict
+X = cleaned_data.drop(columns=[Target]) # All the columns except body mass
+Y = cleaned_data[Target] # Body mass
+
+# Missing cells for number columns are filled in with the average
+num_cols = X.select_dtypes(include='number').columns
+X[num_cols] = X[num_cols].fillna(X[num_cols].mean())
+
+# Missing cells for word columns are filled in with the most common average
+for col in ['Island', 'Clutch Completion', 'Sex']:
+    X[col] = X[col].fillna(X[col].mode()[0])
+
+# . appears as a value in the sex column, replace it wath the most common value
+X['Sex'] = X['Sex'].replace('.', X['Sex'].mode()[0])
