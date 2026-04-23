@@ -273,3 +273,12 @@ try:
     print("Successfully generated residuals plot")
 except Exception as e:
     print("Failed to plot residuals", e)
+
+# -- Demo --
+y_holdout_pred = best_rf.predict(x_holdout) # Samples saved before training the model has never seen them
+
+for i in range(len(y_holdout)):
+    actual = y_holdout.iloc[i]
+    predicted = y_holdout_pred[i]
+    error = abs(actual - predicted) / actual * 100
+    print(f"Actual: {actual}, Predicted: {predicted}, Error: {error}%") # Print the actual results with the predicated and error percentage
