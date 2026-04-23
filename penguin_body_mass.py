@@ -160,8 +160,14 @@ try:
 
     # Remove the holdout samples from the main dataset
     X_main = X_scaled.drop(index=holdout_idx)
-    y_main = Y.drop(holdout_idx)
+    Y_main = Y.drop(holdout_idx)
 
     print("\n Holdout samples: ", len(holdout_idx))
 except Exception as e:
     print("Failed create holdout samples", e)
+
+# -- Train/Test Split --
+from sklearn.model_selection import train_test_split
+X_train, X_test, y_train, y_test = train_test_split(X_main, Y_main, test_size=0.2, random_state=42)
+
+print("Train: ", len(X_train), " Test: ", len(X_test)) # Display the number of samples in each set
