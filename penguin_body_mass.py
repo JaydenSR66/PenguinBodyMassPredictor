@@ -218,6 +218,7 @@ try:
     plt.ylabel("Predicted Body Mass (g)")
     plt.legend()
     plt.tight_layout()
+    plt.grid(True)
     plt.savefig("diagrams/predicted_vs_actual.png", dpi=150)
     plt.show() # Display the scatter plot
 
@@ -229,11 +230,13 @@ except Exception as e:
 try:
     residuals = y_test - y_pred_rf # Calculate the residuals
     plt.scatter(y_pred_rf, residuals)
-    plt.axhline(0, color='r')
+    plt.axhline(0, color='r', label='Zero Error')
     plt.title("Residual Plot")
     plt.xlabel("Predicted Body Mass (g)")
     plt.ylabel("Residuals (g)")
     plt.tight_layout()
+    plt.legend()
+    plt.grid(True)
     plt.savefig("diagrams/residuals.png", dpi=150)
     plt.show() # Display the residual plot
 
