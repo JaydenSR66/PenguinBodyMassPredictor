@@ -34,7 +34,7 @@ print(data.isnull().sum())
 try:
     missing_before = data.isnull().sum() # Calculates the number of missing values per column in the dataset
     missing_before = missing_before[missing_before > 0] # Before adding this line of code I was getting irrelevant information from rows that did not contain any missing data this now filters to only columns that have missing values
-    missing_before.plot(kind='bar', color='green', edgecolor='white')
+    missing_before.plot(kind='bar', color='blue', edgecolor='white')
     plt.title("Missing Values Before Cleaning")
     plt.ylabel("Count")
     plt.xticks(rotation=30, ha='right') # Added styling as text was being cut off in the diagram
@@ -78,7 +78,7 @@ print("Columns after cleaning:\n", cleaned_data.columns, "\n",cleaned_data.shape
 try:
     missing_after = cleaned_data.isnull().sum() # Calculates the number of missing values per column in the dataset
     missing_after = missing_after[missing_after > 0] # Filters to only columns that have missing values
-    missing_after.plot(kind='bar', color='green', edgecolor='white')
+    missing_after.plot(kind='bar', color='blue', edgecolor='white')
     plt.title("Missing Values After Cleaning")
     plt.ylabel("Count")
     plt.xticks(rotation=30, ha='right') # Added styling as text was being cut off in the diagram
@@ -111,6 +111,7 @@ try:
     plt.title("Scatter Plot Culmen Length vs Body Mass")
     plt.xlabel("Culmen Length (mm)")
     plt.ylabel("Body Mass (g)")
+    plt.grid(True)
     plt.savefig("diagrams/scatter_plot.png", dpi=150)
     plt.show() # Display the scatter plot
 except Exception as e:
