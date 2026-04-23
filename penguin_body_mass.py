@@ -176,33 +176,36 @@ X_train, X_test, y_train, y_test = train_test_split(X_main, Y_main, test_size=0.
 print("Train: ", len(X_train), " Test: ", len(X_test)) # Display the number of samples in each set
 
 # -- Model Random Forest + GridSearchCV --
-rf_params = {
-            'n_estimators': [100, 200, 350, 500], # Number of trees to build, more trees provides better accuracy
-            'max_depth': [None, 10, 20, 30], # Controls the tree depth, limits overfitting
-            }
+try:
+    rf_params = {
+                'n_estimators': [100, 200, 350, 500], # Number of trees to build, more trees provides better accuracy
+                'max_depth': [None, 10, 20, 30], # Controls the tree depth, limits overfitting
+                }
 
-rf_grid = GridSearchCV(
-    estimator = RandomForestRegressor(random_state=42),
-    param_grid = rf_params,
-    cv = 5, # Splitting training data into 5 parts, train on 4 test on 1 and rotate 5 times
-    scoring = 'neg_mean_squared_error', # Pick the best model by lowest root mean squared error
-    refit = True, # Retrain the best model on the full training data
-    verbose = 1, # Print the progress
-    n_jobs = -1 # Use all CPU cores
-)
+    rf_grid = GridSearchCV(
+        estimator = RandomForestRegressor(random_state=42),
+        param_grid = rf_params,
+        cv = 5, # Splitting training data into 5 parts, train on 4 test on 1 and rotate 5 times
+        scoring = 'neg_mean_squared_error', # Pick the best model by lowest root mean squared error
+        refit = True, # Retrain the best model on the full training data
+        verbose = 1, # Print the progress
+        n_jobs = -1 # Use all CPU cores
+    )
 
-# Train model and find the best hyperparameters
-rf_grid.fit(X_train, y_train)
+    # Train model and find the best hyperparameters
+    rf_grid.fit(X_train, y_train)
 
-print("\nBest Parameters:", rf_grid.best_params_) # Display the best parameter found
+    print("\nBest Parameters:", rf_grid.best_params_) # Display the best parameter found
 
-best_rf = rf_grid.best_estimator_ # Get the best performing model found by GridSearchCV
-y_pred_rf = best_rf.predict(X_test) # Generate predictions on unseen test data
+    best_rf = rf_grid.best_estimator_ # Get the best performing model found by GridSearchCV
+    y_pred_rf = best_rf.predict(X_test) # Generate predictions on unseen test data
 
-# Models performance on the test data
-rsme_rf = root_mean_squared_error(y_test, y_pred_rf) # Average prediction error
-mae_rf = mean_absolute_error(y_test, y_pred_rf) # Average difference between actual and predicated values
-r2_rf = r2_score(y_test, y_pred_rf) # How much variance the model explains
+    # Models performance on the test data
+    rsme_rf = root_mean_squared_error(y_test, y_pred_rf) # Average prediction error
+    mae_rf = mean_absolute_error(y_test, y_pred_rf) # Average difference between actual and predicated values
+    r2_rf = r2_score(y_test, y_pred_rf) # How much variance the model explains
 
-# Display the evaluation results.
-print(f"Random Forest - RMSE: {rsme_rf}, MAE: {mae_rf}, R2: {r2_rf}")
+    # Display the evaluation results.
+    print(f"Random Forest - RMSE: {rsme_rf}, MAE: {mae_rf}, R2: {r2_rf}")
+except Exception as e:
+    print("Failed to create model", e)
