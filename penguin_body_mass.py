@@ -61,6 +61,9 @@ print(data['Clutch Completion'].value_counts(dropna=False))
 print("\nUnique values per column:")
 print(data.nunique())
 
+# Get the body mass stats
+print(data['Body Mass (g)'].describe())
+
 # -- Data Cleaning --
 # Drop columns with only one unique value, provides no data.
 cleaned_data = data.drop(columns=['Region', 'Stage']) # Region is always "Anvers" and stage is always "Adult, 1 Egg Stage"
