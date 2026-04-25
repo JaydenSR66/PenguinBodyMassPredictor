@@ -41,7 +41,7 @@ print(data.isnull().sum())
 try:
     missing_before = data.isnull().sum() # Calculates the number of missing values per column in the dataset
     missing_before = missing_before[missing_before > 0] # Before adding this line of code I was getting irrelevant information from rows that did not contain any missing data this now filters to only columns that have missing values
-    missing_before.plot(kind='bar', color='green', edgecolor='white')
+    missing_before.plot(kind='bar', color='blue', edgecolor='white')
     plt.title("Missing Values Before Cleaning")
     plt.ylabel("Count")
     plt.xticks(rotation=30, ha='right') # Added styling as text was being cut off in the diagram
@@ -85,7 +85,7 @@ print("Columns after cleaning:\n", cleaned_data.columns, "\n",cleaned_data.shape
 try:
     missing_after = cleaned_data.isnull().sum() # Calculates the number of missing values per column in the dataset
     missing_after = missing_after[missing_after > 0] # Filters to only columns that have missing values
-    missing_after.plot(kind='bar', color='green', edgecolor='white')
+    missing_after.plot(kind='bar', color='blue', edgecolor='white')
     plt.title("Missing Values After Cleaning")
     plt.ylabel("Count")
     plt.xticks(rotation=30, ha='right') # Added styling as text was being cut off in the diagram
@@ -118,6 +118,7 @@ try:
     plt.title("Scatter Plot Culmen Length vs Body Mass")
     plt.xlabel("Culmen Length (mm)")
     plt.ylabel("Body Mass (g)")
+    plt.grid(True)
     plt.savefig("diagrams/scatter_plot.png", dpi=150)
     plt.show() # Display the scatter plot
 except Exception as e:
@@ -176,6 +177,39 @@ X_train, X_test, y_train, y_test = train_test_split(X_main, Y_main, test_size=0.
 print("Train: ", len(X_train), " Test: ", len(X_test)) # Display the number of samples in each set
 
 # -- Model Random Forest + GridSearchCV --
+try:
+    rf_params = {
+                'n_estimators': [100, 200, 350, 500], # Number of trees to build, more trees provides better accuracy
+                'max_depth': [None, 10, 20, 30], # Controls the tree depth, limits overfitting
+                }
+
+    rf_grid = GridSearchCV(
+        estimator = RandomForestRegressor(random_state=42),
+        param_grid = rf_params,
+        cv = 5, # Splitting training data into 5 parts, train on 4 test on 1 and rotate 5 times
+        scoring = 'neg_mean_squared_error', # Pick the best model by lowest root mean squared error
+        refit = True, # Retrain the best model on the full training data
+        verbose = 1, # Print the progress
+        n_jobs = -1 # Use all CPU cores
+    )
+
+    # Train model and find the best hyperparameters
+    rf_grid.fit(X_train, y_train)
+
+    print("\nBest Parameters:", rf_grid.best_params_) # Display the best parameter found
+
+    best_rf = rf_grid.best_estimator_ # Get the best performing model found by GridSearchCV
+    y_pred_rf = best_rf.predict(X_test) # Generate predictions on unseen test data
+
+    # Models performance on the test data
+    rsme_rf = root_mean_squared_error(y_test, y_pred_rf) # Average prediction error
+    mae_rf = mean_absolute_error(y_test, y_pred_rf) # Average difference between actual and predicated values
+    r2_rf = r2_score(y_test, y_pred_rf) # How much variance the model explains
+
+    # Display the evaluation results.
+    print(f"Random Forest - RMSE: {rsme_rf}, MAE: {mae_rf}, R2: {r2_rf}")
+except Exception as e:
+    print("Failed to create model", e)
 rf_params = {
             'n_estimators': [100, 200, 350, 500], # Number of trees to build, more trees provides better accuracy
             'max_depth': [None, 10, 20, 30], # Controls the tree depth, limits overfitting
@@ -268,3 +302,16 @@ plt.ylabel("Frequency")
 plt.tight_layout()
 plt.savefig("diagrams/prediction_error.png", dpi=150)
 plt.show() # Display the prediction error distribution
+
+# -- Demo --
+y_holdout_pred = best_rf.predict(x_holdout) # Samples saved before training the model has never seen them
+
+for i in range(len(y_holdout)):
+    actual = y_holdout.iloc[i]
+    predicted = y_holdout_pred[i]
+    error = abs(actual - predicted) / actual * 100
+    print(f"Actual: {actual}, Predicted: {predicted}, Error: {error}%") # Print the actual results with the predicated and error percentage
+
+# Actual: 4493, Predicted: 4465, Error: 0.6%
+# Actual: 4508, Predicted: 4411, Error: 2.1%
+# Actual: 5587, Predicted: 5663, Error: 1.3%
