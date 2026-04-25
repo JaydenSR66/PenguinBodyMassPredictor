@@ -278,6 +278,31 @@ try:
 except Exception as e:
     print("Failed to plot residuals", e)
 
+# ADDING THESE CHARTS TO HELP WITH THE REPORT
+# Feature Importance
+importance_df = pd.DataFrame({
+    'Feature': X.columns,
+    'Importance': best_rf.feature_importances_,
+    }).sort_values(by='Importance', ascending=False)
+
+sns.barplot(data=importance_df, x='Importance', y='Feature', color='blue')
+plt.title("Feature Importance")
+plt.xlabel("Importance Score")
+plt.tight_layout()
+plt.savefig("diagrams/feature_importance.png", dpi=150)
+plt.show() # Display the importance chart
+
+# Prediction Error Distribution
+residuals = y_test - y_pred_rf
+plt.hist(residuals, bins=20, color='blue', edgecolor='white')
+plt.axvline(0, color='r')
+plt.title("Prediction Error Distribution")
+plt.xlabel("Prediction Error")
+plt.ylabel("Frequency")
+plt.tight_layout()
+plt.savefig("diagrams/prediction_error.png", dpi=150)
+plt.show() # Display the prediction error distribution
+
 # -- Demo --
 y_holdout_pred = best_rf.predict(x_holdout) # Samples saved before training the model has never seen them
 
