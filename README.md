@@ -5,7 +5,7 @@ The aim is to predict a penguin’s **body mass (g)** using features from the Mo
 
 ---
 
-## 📊 Overview
+## Overview
 
 This project follows a typical machine learning pipeline:
 
@@ -19,7 +19,7 @@ This project follows a typical machine learning pipeline:
 
 ---
 
-## 🔍 Exploratory Data Analysis (EDA)
+## Exploratory Data Analysis (EDA)
 
 EDA was performed to understand the dataset and identify patterns:
 
@@ -35,7 +35,7 @@ EDA was performed to understand the dataset and identify patterns:
 
 ---
 
-## 🧹 Data Cleaning
+## Data Cleaning
 
 - Removed columns with no useful information:
   - `Region`, `Stage` (constant values)
@@ -44,7 +44,7 @@ EDA was performed to understand the dataset and identify patterns:
 
 ---
 
-## ⚙️ Preprocessing
+## Preprocessing
 
 - Missing values handled:
   - Numerical → mean
@@ -54,7 +54,7 @@ EDA was performed to understand the dataset and identify patterns:
 
 ---
 
-## 🤖 Model
+## Model
 
 A **Random Forest Regressor** was used with **GridSearchCV** to optimise performance.
 
@@ -64,7 +64,7 @@ A **Random Forest Regressor** was used with **GridSearchCV** to optimise perform
 
 ---
 
-## 📈 Evaluation Metrics
+## Evaluation Metrics
 
 Model performance was evaluated using:
 
@@ -74,7 +74,7 @@ Model performance was evaluated using:
 
 ---
 
-## 📉 Results
+## Results
 
 ### Actual vs Predicted
 ![Predicted vs Actual](Diagrams/predicted_vs_actual.png)
@@ -84,7 +84,7 @@ Model performance was evaluated using:
 
 ---
 
-## 🧪 Demo (Holdout Samples)
+## Demo (Holdout Samples)
 
 - 3 samples were removed before training
 - Used to simulate real-world predictions
@@ -97,7 +97,7 @@ Model performance was evaluated using:
 
 ---
 
-## 🛠️ Technologies Used
+## Technologies Used
 
 - Python
 - Pandas
@@ -108,12 +108,12 @@ Model performance was evaluated using:
 
 ---
 
-## 🚀 How to Run
+## How to Run
 
 ```bash
 pip install -r requirements.txt
 python penguin_body_mass.py
 ```
 ---
-## 👤 Author
+## Author
 **Jayden Robertson**
